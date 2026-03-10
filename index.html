@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relax Unisex Salon | Bridal Makeup Studio | Haldwani</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --black-light: #111111;
+            --black-lighter: #1a1a1a;
+            --gold: #D4AF37;
+            --gold-light: #F4E8C1;
+            --gold-dark: #B8941F;
+            --pink: #FFE4E1;
+            --pink-soft: #FFF0F5;
+            --pink-glow: rgba(255, 228, 225, 0.1);
+            --white: #ffffff;
+            --gray: rgba(255, 255, 255, 0.6);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(10, 10, 10, 0.2);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 15px 5%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .logo {
+            height: 70px;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.6));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 10px 0;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold-light), var(--gold));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+            letter-spacing: 4px;
+        }
+
+        .nav-links a:hover::before,
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+        }
+
+        .mobile-menu span {
+            width: 30px;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        .mobile-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .mobile-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.7) 50%, rgba(10,10,10,0.8) 100%),
+                        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, transparent 60%);
+            animation: rotate 40s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            padding: 0 30px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            letter-spacing: 10px;
+            color: var(--gold);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            font-weight: 400;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 7vw, 72px);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 30%, var(--gold) 60%, var(--white) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shine 3s linear infinite, fadeInUp 1s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .hero-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(20px, 3vw, 28px);
+            color: var(--pink);
+            font-style: italic;
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.9s forwards;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 50px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.2s forwards;
+            cursor: pointer;
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .hero-cta:hover {
+            color: var(--black);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+            border-color: var(--gold-light);
+        }
+
+        .hero-cta:hover::before {
+            left: 0;
+        }
+
+        .hero-cta svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-cta:hover svg {
+            transform: translateX(5px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            animation: fadeIn 1s ease 2s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .scroll-indicator span {
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 120px 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            color: var(--gold);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 400;
+            color: var(--white);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 40px auto 0;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--black-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: radial-gradient(circle at 100% 50%, rgba(212,175,55,0.05) 0%, transparent 50%);
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border: 1px solid var(--gold);
+            border-radius: 15px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 650px;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: var(--gold-light);
+            line-height: 1.3;
+        }
+
+        .about-content p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(212,175,55,0.2) 0%, rgba(212,175,55,0.05) 100%);
+            border: 1px solid rgba(212,175,55,0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            color: var(--gold);
+            font-size: 16px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .feature-text p {
+            font-size: 14px;
+            margin: 0;
+            color: var(--gray);
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--black);
+            position: relative;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 0%, rgba(255,228,225,0.03) 0%, transparent 50%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(212,175,55,0.15);
+            border-radius: 20px;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212,175,55,0.4);
+            box-shadow: 0 30px 60px rgba(212,175,55,0.15), 0 0 0 1px rgba(212,175,55,0.2);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: rgba(212,175,55,0.1);
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(212,175,55,0.3);
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--gray);
+            margin-bottom: 25px;
+            flex-grow: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .book-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 30px;
+            background: transparent;
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            margin-top: auto;
+            overflow: hidden;
+        }
+
+        .book-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .book-btn:hover {
+            color: var(--black);
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(212,175,55,0.3);
+        }
+
+        .book-btn:hover::before {
+            left: 0;
+        }
+
+        /* Contact Section - Updated Layout */
+        .contact {
+            background: var(--black-light);
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: radial-gradient(circle at 50% 100%, rgba(212,175,55,0.05) 0%, transparent 50%);
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-header-centered {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .contact-header-centered h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+        }
+
+        .contact-header-centered > p {
+            color: var(--gray);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .info-card-large {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(212,175,55,0.2);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card-large:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            background: rgba(212,175,55,0.05);
+        }
+
+        .info-icon-large {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(212,175,55,0.2) 0%, rgba(212,175,55,0.05) 100%);
+            border: 2px solid rgba(212,175,55,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 25px;
+            transition: all 0.3s ease;
+        }
+
+        .info-card-large:hover .info-icon-large {
+            background: var(--gold);
+            transform: scale(1.1);
+        }
+
+        .info-card-large h4 {
+            color: var(--gold);
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .info-card-large p, .info-card-large a {
+            color: var(--gray);
+            text-decoration: none;
+            line-height: 1.8;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .info-card-large a {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .info-card-large a:hover {
+            color: var(--gold);
+        }
+
+        .map-container {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(212,175,55,0.2);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .map-button-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 50px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--black);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 10px;
+        }
+
+        .map-button-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(212,175,55,0.3);
+        }
+
+        .social-section-centered {
+            text-align: center;
+        }
+
+        .social-section-centered h4 {
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-size: 18px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .social-links-large {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links-large a {
+            width: 60px;
+            height: 60px;
+            border: 2px solid rgba(212,175,55,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 24px;
+            background: rgba(212,175,55,0.05);
+        }
+
+        .social-links-large a:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-5px) rotate(360deg);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(212,175,55,0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            border-top: 1px solid rgba(212,175,55,0.2);
+            padding: 80px 5% 40px;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto 60px;
+        }
+
+        .footer-brand img {
+            height: 80px;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 20px rgba(212,175,55,0.3));
+        }
+
+        .footer-brand p {
+            color: var(--gray);
+            line-height: 1.9;
+            font-size: 15px;
+            max-width: 350px;
+        }
+
+        .footer-links h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            position: relative;
+        }
+
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .footer-links a:hover::after {
+            width: 100%;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(212,175,55,0.1);
+        }
+
+        .footer-bottom p {
+            color: rgba(255,255,255,0.4);
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .footer-bottom span {
+            color: var(--gold);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: linear-gradient(135deg, var(--black-light) 0%, var(--black) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 24px;
+            padding: 50px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            transform: scale(0.8) translateY(20px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(212,175,55,0.3);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(212,175,55,0.3);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--gold);
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: rotate(90deg);
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(212,175,55,0.2) 0%, rgba(212,175,55,0.05) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 36px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.4); }
+            50% { box-shadow: 0 0 0 20px rgba(212,175,55,0); }
+        }
+
+        .modal h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .modal > p {
+            color: var(--gray);
+            margin-bottom: 35px;
+            font-size: 15px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .modal-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+        }
+
+        .modal-btn.call {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--black);
+        }
+
+        .modal-btn.whatsapp {
+            background: #25D366;
+            color: white;
+            border-color: #25D366;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .modal-btn.call:hover {
+            box-shadow: 0 15px 30px rgba(212,175,55,0.4);
+        }
+
+        .modal-divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+            color: var(--gray);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .modal-divider::before,
+        .modal-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.3), transparent);
+        }
+
+        .modal-note {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(212,175,55,0.05);
+            border: 1px solid rgba(212,175,55,0.2);
+            border-radius: 12px;
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        .modal-note strong {
+            color: var(--gold);
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--black-light) 0%, var(--black) 100%);
+            border-left: 2px solid var(--gold);
+            padding: 100px 40px;
+            transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2000;
+            backdrop-filter: blur(20px);
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+        }
+
+        .mobile-nav li {
+            margin-bottom: 35px;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.4s ease;
+        }
+
+        .mobile-nav.active li {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .mobile-nav.active li:nth-child(1) { transition-delay: 0.1s; }
+        .mobile-nav.active li:nth-child(2) { transition-delay: 0.2s; }
+        .mobile-nav.active li:nth-child(3) { transition-delay: 0.3s; }
+        .mobile-nav.active li:nth-child(4) { transition-delay: 0.4s; }
+        .mobile-nav.active li:nth-child(5) { transition-delay: 0.5s; }
+
+        .mobile-nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(212,175,55,0.1);
+        }
+
+        .mobile-nav a:hover {
+            color: var(--gold);
+            padding-left: 10px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            z-index: 1500;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .services-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .about-image {
+                order: -1;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .about-image img {
+                height: 450px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto 40px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .logo {
+                height: 55px;
+            }
+
+            section {
+                padding: 80px 5%;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .footer-brand {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-brand p {
+                max-width: 100%;
+            }
+
+            .modal {
+                padding: 40px 30px;
+            }
+
+            .map-container {
+                padding: 30px 20px;
+            }
+
+            .map-button-large {
+                padding: 16px 30px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-subtitle {
+                letter-spacing: 5px;
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .service-card {
+                padding: 30px 25px;
+            }
+
+            .contact-header-centered h3 {
+                font-size: 28px;
+            }
+
+            .info-card-large {
+                padding: 30px 20px;
+            }
+
+            .social-links-large a {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <img src="logo.jpg" alt="Relax Unisex Salon Logo" class="logo">
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-menu" id="mobileMenu" onclick="toggleMobileNav()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="overlay" id="overlay" onclick="toggleMobileNav()"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <ul>
+            <li><a href="#home" onclick="toggleMobileNav()">Home</a></li>
+            <li><a href="#about" onclick="toggleMobileNav()">About</a></li>
+            <li><a href="#services" onclick="toggleMobileNav()">Services</a></li>
+            <li><a href="#contact" onclick="toggleMobileNav()">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="hero-subtitle">Welcome to Luxury</p>
+            <h1 class="hero-title">Relax Unisex Salon<br>Bridal Makeup Studio</h1>
+            <p class="hero-tagline">Where Beauty Meets Elegance</p>
+            <button class="hero-cta" onclick="openModal()">
+                Book Appointment
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-header fade-in">
+            <span class="section-tag">Our Story</span>
+            <h2 class="section-title">About Relax Salon</h2>
+            <p class="section-subtitle">Experience the perfect blend of luxury, expertise, and personalized care at Haldwani's premier beauty destination.</p>
+        </div>
+        <div class="about-container">
+            <div class="about-content fade-in">
+                <h3>Redefining Beauty Standards in Haldwani</h3>
+                <p>Welcome to Relax Unisex Salon & Bridal Makeup Studio, where we transform your beauty dreams into reality. Located in the heart of Haldwani, we have established ourselves as the go-to destination for those seeking premium beauty services.</p>
+                <p>Our team of skilled professionals brings years of experience and international training to deliver exceptional results. From bridal transformations to daily grooming, we ensure every client receives personalized attention in a luxurious setting.</p>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">✦</div>
+                        <div class="feature-text">
+                            <h4>Expert Team</h4>
+                            <p>Certified professionals with international training</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">◆</div>
+                        <div class="feature-text">
+                            <h4>Premium Products</h4>
+                            <p>Only the finest international beauty brands</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">❋</div>
+                        <div class="feature-text">
+                            <h4>Luxury Ambiance</h4>
+                            <p>State-of-the-art facilities for ultimate comfort</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✧</div>
+                        <div class="feature-text">
+                            <h4>Bridal Specialists</h4>
+                            <p>Complete wedding preparation services</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image fade-in">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80" alt="Relax Salon Interior">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header fade-in">
+            <span class="section-tag">What We Offer</span>
+            <h2 class="section-title">Our Premium Services</h2>
+            <p class="section-subtitle">Discover our comprehensive range of beauty services designed to enhance your natural beauty and boost your confidence.</p>
+        </div>
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card fade-in">
+                <span class="service-number">01</span>
+                <div class="service-icon">✦</div>
+                <h3>Acne Treatments</h3>
+                <p>Advanced therapeutic solutions for clear, healthy skin using medical-grade products and latest techniques.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card fade-in">
+                <span class="service-number">02</span>
+                <div class="service-icon">💅</div>
+                <h3>Acrylic Nails</h3>
+                <p>Beautiful, durable nail extensions with custom designs, shapes, and premium polish options.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card fade-in">
+                <span class="service-number">03</span>
+                <div class="service-icon">🎨</div>
+                <h3>Balayage</h3>
+                <p>Hand-painted highlighting technique for natural, sun-kissed hair with seamless blending.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card fade-in">
+                <span class="service-number">04</span>
+                <div class="service-icon">💨</div>
+                <h3>Blow Dry</h3>
+                <p>Professional blow-drying services for voluminous, sleek, or textured styles that last.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="service-card fade-in">
+                <span class="service-number">05</span>
+                <div class="service-icon">✧</div>
+                <h3>Box Braids</h3>
+                <p>Protective styling with neat, long-lasting box braids in various sizes and colors.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="service-card fade-in">
+                <span class="service-number">06</span>
+                <div class="service-icon">🪢</div>
+                <h3>Braids</h3>
+                <p>Creative braiding services from classic French braids to intricate designs for all occasions.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 7 -->
+            <div class="service-card fade-in">
+                <span class="service-number">07</span>
+                <div class="service-icon">🌿</div>
+                <h3>Brazilian Waxing</h3>
+                <p>Expert waxing services using premium products for smooth, long-lasting results with minimal discomfort.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 8 -->
+            <div class="service-card fade-in">
+                <span class="service-number">08</span>
+                <div class="service-icon">🦱</div>
+                <h3>Dreadlocks</h3>
+                <p>Professional dreadlock creation, maintenance, and styling services by experienced specialists.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 9 -->
+            <div class="service-card fade-in">
+                <span class="service-number">09</span>
+                <div class="service-icon">✨</div>
+                <h3>Eyebrow Beautification</h3>
+                <p>Complete eyebrow services including tinting, lamination, and growth treatments.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 10 -->
+            <div class="service-card fade-in">
+                <span class="service-number">10</span>
+                <div class="service-icon">🖊️</div>
+                <h3>Eyebrow Shaping</h3>
+                <p>Precision shaping to frame your face perfectly using waxing, tweezing, or threading.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 11 -->
+            <div class="service-card fade-in">
+                <span class="service-number">11</span>
+                <div class="service-icon">🧵</div>
+                <h3>Eyebrow Threading</h3>
+                <p>Traditional hair removal technique for precise, clean eyebrow definition.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 12 -->
+            <div class="service-card fade-in">
+                <span class="service-number">12</span>
+                <div class="service-icon">🧖‍♀️</div>
+                <h3>Facials</h3>
+                <p>Luxury facial treatments including deep cleansing, anti-aging, and glow-enhancing therapies.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 13 -->
+            <div class="service-card fade-in">
+                <span class="service-number">13</span>
+                <div class="service-icon">🦋</div>
+                <h3>Hair Extensions</h3>
+                <p>Premium quality hair extensions for added length, volume, and style versatility.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 14 -->
+            <div class="service-card fade-in">
+                <span class="service-number">14</span>
+                <div class="service-icon">💇‍♀️</div>
+                <h3>Hairstyling</h3>
+                <p>Creative styling for events, parties, weddings, or daily looks by expert stylists.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 15 -->
+            <div class="service-card fade-in">
+                <span class="service-number">15</span>
+                <div class="service-icon">✂️</div>
+                <h3>Haircut</h3>
+                <p>Precision cuts for all hair types, from classic styles to modern trends.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 16 -->
+            <div class="service-card fade-in">
+                <span class="service-number">16</span>
+                <div class="service-icon">⚡</div>
+                <h3>Laser Hair Removal</h3>
+                <p>Advanced laser technology for permanent hair reduction on all body areas.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 17 -->
+            <div class="service-card fade-in">
+                <span class="service-number">17</span>
+                <div class="service-icon">💅</div>
+                <h3>Manicure</h3>
+                <p>Luxury nail care including cuticle treatment, massage, and polish application.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 18 -->
+            <div class="service-card fade-in">
+                <span class="service-number">18</span>
+                <div class="service-icon">🖋️</div>
+                <h3>Microblading</h3>
+                <p>Semi-permanent eyebrow tattooing for natural-looking, perfectly shaped brows.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 19 -->
+            <div class="service-card fade-in">
+                <span class="service-number">19</span>
+                <div class="service-icon">🚗</div>
+                <h3>Mobile Salon Service</h3>
+                <p>Professional salon services brought to your home for special events or convenience.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 20 -->
+            <div class="service-card fade-in">
+                <span class="service-number">20</span>
+                <div class="service-icon">📱</div>
+                <h3>Online Beauty Booking</h3>
+                <p>Convenient digital booking system for scheduling appointments anytime, anywhere.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 21 -->
+            <div class="service-card fade-in">
+                <span class="service-number">21</span>
+                <div class="service-icon">🦶</div>
+                <h3>Pedicure</h3>
+                <p>Relaxing foot care including exfoliation, massage, and nail beautification.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 22 -->
+            <div class="service-card fade-in">
+                <span class="service-number">22</span>
+                <div class="service-icon">🧴</div>
+                <h3>Shampoo & Conditioning</h3>
+                <p>Therapeutic hair washing treatments with premium products for healthy hair.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 23 -->
+            <div class="service-card fade-in">
+                <span class="service-number">23</span>
+                <div class="service-icon">🪒</div>
+                <h3>Shaving</h3>
+                <p>Traditional and modern shaving services with hot towel treatments.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 24 -->
+            <div class="service-card fade-in">
+                <span class="service-number">24</span>
+                <div class="service-icon">✨</div>
+                <h3>Skin Care</h3>
+                <p>Comprehensive skin treatments including peels, masks, and rejuvenation therapies.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 25 -->
+            <div class="service-card fade-in">
+                <span class="service-number">25</span>
+                <div class="service-icon">🧘‍♀️</div>
+                <h3>Spa Services</h3>
+                <p>Full-body relaxation treatments including massages, body wraps, and aromatherapy.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 26 -->
+            <div class="service-card fade-in">
+                <span class="service-number">26</span>
+                <div class="service-icon">☀️</div>
+                <h3>Tanning</h3>
+                <p>Safe, sunless tanning solutions for a natural, golden glow year-round.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 27 -->
+            <div class="service-card fade-in">
+                <span class="service-number">27</span>
+                <div class="service-icon">🌸</div>
+                <h3>Waxing</h3>
+                <p>Full-body waxing services using gentle, effective techniques for smooth skin.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 28 -->
+            <div class="service-card fade-in">
+                <span class="service-number">28</span>
+                <div class="service-icon">👰</div>
+                <h3>Wedding & Event Preparation</h3>
+                <p>Complete bridal and event packages including makeup, hair, and styling services.</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section - Updated without form -->
+    <section class="contact" id="contact">
+        <div class="section-header fade-in">
+            <span class="section-tag">Get in Touch</span>
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-subtitle">Visit us for a consultation or book your appointment today. We're here to help you look and feel your best.</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-header-centered fade-in">
+                <h3>Visit Our Luxury Salon</h3>
+                <p>Experience premium beauty services in the heart of Haldwani</p>
+            </div>
+
+            <div class="info-grid fade-in">
+                <div class="info-card-large">
+                    <div class="info-icon-large">📍</div>
+                    <h4>Location</h4>
+                    <p>First floor, Tej Singh Palace<br>Gas Godam Rd, near Jungle Fiesta<br>Triaha, Kusumkhera, Haldwani<br>Uttarakhand 263139</p>
+                </div>
+                <div class="info-card-large">
+                    <div class="info-icon-large">🕒</div>
+                    <h4>Working Hours</h4>
+                    <p><strong style="color: var(--white);">Monday – Saturday</strong><br>9:00 AM – 9:00 PM</p>
+                    <p style="margin-top: 10px; color: var(--gold);">Sunday: Closed</p>
+                </div>
+                <div class="info-card-large">
+                    <div class="info-icon-large">📞</div>
+                    <h4>Contact</h4>
+                    <p>Phone: <a href="tel:8630806450">8630806450</a></p>
+                    <p>WhatsApp: <a href="https://wa.me/919927258404" target="_blank">9927258404</a></p>
+                </div>
+            </div>
+
+            <div class="map-container fade-in">
+                <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 20px; font-size: 24px;">Find Us on Google Maps</h4>
+                <p style="color: var(--gray); margin-bottom: 25px;">Get directions to our salon location</p>
+                <a href="https://maps.app.goo.gl/3BMFsru4cXgDCegdA" target="_blank" class="map-button-large">
+                    <span>📍</span> Open Google Maps
+                </a>
+            </div>
+
+            <div class="social-section-centered fade-in">
+                <h4>Follow Us on Instagram</h4>
+                <div class="social-links-large">
+                    <a href="https://www.instagram.com/relaxunisex_salon" target="_blank" title="Instagram">📷</a>
+                    <a href="https://wa.me/919927258404" target="_blank" title="WhatsApp">💬</a>
+                    <a href="tel:8630806450" title="Call Us">📞</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="logo.jpg" alt="Relax Unisex Salon Logo">
+                <p>Relax Unisex Salon & Bridal Makeup Studio is Haldwani's premier destination for luxury beauty services. We combine international expertise with personalized care to deliver transformative beauty experiences.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">Bridal Makeup</a></li>
+                    <li><a href="#services">Hair Styling</a></li>
+                    <li><a href="#services">Skin Care</a></li>
+                    <li><a href="#services">Spa Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:8630806450">8630806450</a></li>
+                    <li><a href="https://wa.me/919927258404">9927258404</a></li>
+                    <li><a href="https://www.instagram.com/relaxunisex_salon">Instagram</a></li>
+                    <li><a href="https://maps.app.goo.gl/3BMFsru4cXgDCegdA">Google Maps</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 <span>Relax Unisex Salon</span>. All rights reserved. | Designed with ❤️ in Haldwani</p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div class="modal-icon">📞</div>
+            <h3>Book Your Appointment</h3>
+            <p>Choose your preferred booking method below</p>
+            <div class="modal-buttons">
+                <a href="tel:8630806450" class="modal-btn call">
+                    <span>📱</span> Call Now: 8630806450
+                </a>
+                <div class="modal-divider">or</div>
+                <a href="https://wa.me/919927258404" target="_blank" class="modal-btn whatsapp">
+                    <span>💬</span> WhatsApp: 9927258404
+                </a>
+            </div>
+            <div class="modal-note">
+                <strong>Hours:</strong> Mon-Sat, 9 AM - 9 PM<br>
+                Walk-ins welcome, appointments preferred
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile navigation
+        function toggleMobileNav() {
+            const mobileNav = document.getElementById('mobileNav');
+            const overlay = document.getElementById('overlay');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            mobileNav.classList.toggle('active');
+            overlay.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            
+            if (mobileNav.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Modal functions
+        function openModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
